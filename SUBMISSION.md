@@ -1,7 +1,8 @@
 # Submission package — Contribution 2 of 2, week of 8 Dec 2026 (Mon–Sun UTC)
 
-Status: DEPLOYED + PUBLISHED 12 Dec 2026; Portal form submission is the
-remaining step (author's session + reCAPTCHA).
+Status: SUBMITTED 12 Dec 2026 — PENDING REVIEW (submission ID 766e7101…,
+verified on My Submissions: Builder · Intelligent Contracts, contribution
+date 12 Dec 2026, 2 evidence items). Weekly Builder progress 2/2.
 
 Weekly progress: 1/2 submitted (Contribution 1 MilestoneEscrow, ID
 cefb81ab…, PENDING REVIEW); this is slot 2/2, week ends Sun 13 Dec 23:59 UTC.
@@ -32,8 +33,8 @@ BountyEscrow: a reusable GenLayer primitive that locks a GEN reward for a plain-
 2. [DONE 12 Dec] Deploy on studionet via CLI --wallet browser, author-signed.
    Address + tx recorded above and in README.
 3. [DONE 12 Dec] Repo published: District-X/genlayer-bounty-escrow (public).
-4. Submit the form above with the two evidence items (needs the user's
-   logged-in Portal session + reCAPTCHA).
+4. [DONE 12 Dec] Form submitted with the two evidence items (author did
+   reCAPTCHA + Submit; PENDING REVIEW, ID 766e7101…).
 5. Record outcome in the builder-contributions ledger.
 
 ## Anti-idea-execution compliance
