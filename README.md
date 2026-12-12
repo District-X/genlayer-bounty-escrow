@@ -93,16 +93,18 @@ genlayer deploy --contract bounty_escrow.py --wallet browser
 ```
 
 Network: studionet (Studio, chain 61999). Constructor takes no arguments.
-Deployment is the author's step, after this local build; it is NOT done
-from this workspace.
 
 ## Deployment — GenLayer Studio (studionet, chain 61999)
 
-- Contract: _to fill after deploy_
-- Deploy tx: _to fill after deploy_
+- Contract: `0xBaBC8024F533624916971D32B2c8a895A9E9ddcd`
+- Deploy tx: `0x2c726fb887376d2319f66e7e33690c5a39ea8e829068877b1097c75584c9cf26` (ACCEPTED, MAJORITY_AGREE 3 agree / 2 idle)
 - Deployer: `0xE652dB539508F19AE0D2A62aFE66476bA1394cD0` (author's own wallet,
   signed in Rabby via `genlayer deploy --wallet browser`)
-- Date: _to fill after deploy_
+- Date: 12 December 2026
+- Explorer: https://explorer-studio.genlayer.com/address/0xBaBC8024F533624916971D32B2c8a895A9E9ddcd
+- Verified after deploy: deployed code byte-identical to
+  `contracts/bounty_escrow.py` (15,151 bytes, same SHA-256);
+  `get_bounty_count()` and `get_contract_balance()` both return 0.
 
 ## License
 
