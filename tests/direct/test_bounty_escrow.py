@@ -305,3 +305,28 @@ def test_claim_with_nothing_reverts(direct_vm, direct_deploy, direct_alice):
     direct_vm.sender = direct_alice
     with direct_vm.expect_revert("Nothing to claim"):
         contract.claim()
+
+
+def test_submit_after_deadline_reverts(direct_vm, direct_deploy, direct_alice, direct_bob):
+    # Steward feedback 16 Dec 2026: a late submission while the bounty is
+    # still open must not be accepted (it would block the payer refund
+    # and could take the full reward if verified).
+    contract = direct_deploy("contracts/bounty_escrow.py")
+    _create(direct_vm, contract, direct_alice)
+    _warp_message_time(direct_vm, PAST_DEADLINE_ISO)
+    direct_vm.sender = direct_bob
+    with direct_vm.expect_revert("Bounty deadline has passed"):
+        contract.submit("bounty_0", "https://example.com/fix", "Late PR.")
+
+
+def test_verify_timely_submission_after_deadline(direct_vm, direct_deploy, direct_alice, direct_bob):
+    # A submission made before the deadline may still be verified after it.
+    contract = direct_deploy("contracts/bounty_escrow.py")
+    _create(direct_vm, contract, direct_alice)
+    _submit(direct_vm, contract, direct_bob)
+    _setup_verdict_mocks(direct_vm, True, "valid")
+    _warp_message_time(direct_vm, PAST_DEADLINE_ISO)
+    direct_vm.sender = direct_alice
+    contract.verify_submission("bounty_0", 0)
+    bounty = contract.get_bounty("bounty_0")
+    assert bounty["status"] == "won"

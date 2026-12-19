@@ -210,6 +210,8 @@ This result should be perfectly parsable by a JSON parser without errors.
         bounty = self._get_bounty(bounty_id)
         if bounty.status != "open":
             raise gl.vm.UserError("Bounty is no longer open")
+        if self._now() > int(bounty.deadline):
+            raise gl.vm.UserError("Bounty deadline has passed")
         if gl.message.sender_address == bounty.payer:
             raise gl.vm.UserError("Payer cannot submit to their own bounty")
         if evidence_url == "" and evidence_text == "":
